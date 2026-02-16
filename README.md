@@ -1,89 +1,104 @@
-# 📊 Sales Demand Forecasting: Superstore Case Study
+# 🎯 Customer Intelligence & Retention System: A Multi-Phase ML Approach
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Arima Model](https://img.shields.io/badge/Model-ARIMA%20(5%2C1%2C0)-orange.svg)](https://www.statsmodels.org/stable/generated/statsmodels.tsa.arima.model.ARIMA.html)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Scikit-Learn](https://img.shields.io/badge/Model-Random%20Forest-orange.svg)](https://scikit-learn.org/)
+[![Power BI](https://img.shields.io/badge/Dashboard-Power%20BI-yellow.svg)](https://powerbi.microsoft.com/)
 
-## 📌 1. Overview & Business Problem
-In the competitive retail landscape, accurate demand forecasting is the backbone of efficient operations. This project focuses on the **Superstore dataset**, where the goal is to predict daily sales for the next 30 days.
+## 📌 1. Project Overview & Business Problem
+In the highly competitive retail sector, acquiring a new customer is **5x more expensive** than retaining an existing one. This project implements a comprehensive **Customer Intelligence System** that enables businesses to proactively manage customer churn and optimize marketing spend.
 
-> [!IMPORTANT]
-> **Objective**: Minimize inventory holding costs while eliminating stockouts by leveraging historical transaction data to predict future demand.
-
----
-
-## 📂 2. Dataset Highlights
-The dataset comprises transaction-level data with rich metadata.
-- **Transactions**: 2,501 records.
-- **Dimensions**: Category (Furniture, Office Supplies, Tech), Region (US-wide), and Ship Mode.
-- **Target Variable**: `Sales` (USD).
+By utilizing a year's worth of transactional data from an online retail store, we developed an end-to-end pipeline that transforms raw data into actionable business intelligence using **RFM Analysis, Unsupervised Clustering (K-Means), and Supervised Classification (Random Forest)**.
 
 ---
 
-## 🛠️ 3. Technical Blueprint
-### 🔄 Data Orchestration & Initial Trends
-The initial exploration reveals the raw variance and daily fluctuations in sales.
-![Sales Trend](images/sales_trend.png)
+## 📊 2. Strategic Dashboard (Power BI)
+Our Strategic Dashboard serves as the "Command Center" for decision-makers, providing a high-level view of the business pulse.
 
-- **Resampling**: Aggregated raw transactions into a **Daily Frequency ('D')**.
-- **Imputation**: Missing business days were filled with **zero value sales** to maintain temporal integrity.
-- **Stationarity**: Applied differencing (`d=1`) to stabilize the mean shifted trend.
+![Customer Intelligence Dashboard](images/dashboard.png)
 
-### 📈 Seasonal Decomposition (Additive)
-Using a 7-day period, we decoupled the series into its core components:
-![Seasonal Decomposition](images/feature_importance.png)
+### 🗝️ Strategic KPIs Explained
+- **Churn Rate (46.40%)**: Calculated based on a 200-day inactivity threshold. This high figure indicates a critical need for re-engagement strategies.
+- **Total Revenue (₹ 737.33K)**: The primary top-line metric, aggregated across all customer interactions.
+- **Avg Revenue per Customer (737.33)**: Benchmarking the baseline value of our user base.
 
-### 🤖 Predictive Modeling: ARIMA (5, 1, 0)
-The model captures the **Autoregressive (AR)** relationships from the previous 5 days of sales activity.
-- **p=5**: Captures weekly lag influences.
-- **d=1**: Ensures the time series is stationary.
-- **q=0**: Simplified model focusing on historical lags.
+### 📈 Visual Insights
+- **Revenue Contribution**: Identifies which segments are the primary "Top Line" drivers.
+- **Customer behavior (Recency vs Monetary)**: A quadrant-style view showing how 'At Risk' customers differ from 'Champions' in their spending patterns.
+- **Churn Distribution**: Highlights that the 'Lost' segment contains 100% of churned users, while 'Champions' maintain the highest retention.
 
 ---
 
-## 📊 4. Results & Performance
-### Model Accuracy
-| Metric | Value |
-| :--- | :--- |
-| **MAE** (Mean Absolute Error) | **503.49** |
-| **RMSE** (Root Mean Squared Error) | **631.93** |
+## 🛠️ 3. Technical Blueprint: The ML Pipeline
 
-### Diagnostic Residuals
-To ensure the model has captured all information, we analyze the residuals.
-![Residual Plot](images/residual_plot.png)
+### 🔄 Phase 1: Data Engineering & RFM Calculation
+We engineered three critical features to capture the "essence" of customer behavior:
+- **Recency (R)**: Period since the last transaction. Lower values = Higher engagement.
+- **Frequency (F)**: Total number of transactions. Higher values = Brand loyalty.
+- **Monetary (M)**: Total transaction value. Primary driver for revenue growth.
 
-### Forecast Visualization
-The model predicts a healthy **upward trend** for the next 30 days.
-![Actual vs Forecast](images/forecast_vs_actual.png)
+### 🤖 Phase 2: Unsupervised Learning (K-Means Clustering)
+We utilized **K-Means Clustering** to discover hidden patterns within our RFM tiers.
+- **Optimization**: The **Elbow Method** (shown below) was used to find the optimal 'K' clusters by analyzing the within-cluster sum of squares (Inertia).
+![Elbow Method](images/elbow_method.png)
 
-> [!TIP]
-> **Key Insight**: The positive slope in forecasted sales suggests a 15% growth period compared to the previous quarter, signaling a need for increased staffing or inventory buffers.
+### 🎯 Phase 3: Supervised Learning (Churn Prediction)
+A **Random Forest Classifier** was trained to predict whether a customer is likely to churn in the next cycle.
+- **Insights**: The model identified **Recency** as the #1 predictor of churn, followed by Monetary value.
+![Feature Importance](images/feature_importance.png)
+
+---
+
+## 📊 4. Results & Segment Breakdown
+| Segment | Profile | Strategy |
+| :--- | :--- | :--- |
+| **Champions** | High Spend, High Frequency, Recent | Reward & Upsell |
+| **At Risk** | Valuable but haven't purchased recently | Immediate Retention Offers |
+| **Regular** | Moderate activity and spend | Nurture & Migration |
+| **Lost** | Long-term inactive | Low-cost Win-back or Sunset |
+
+![Customer Segments](images/customer_segments.png)
 
 ---
 
 ## 🏗️ 5. Tech Stack
 | Component | Technology |
 | :--- | :--- |
-| **Platform** | Python 🐍 |
-| **Data Handling** | Pandas, NumPy |
-| **Modeling** | Statsmodels (ARIMA) |
-| **Evaluation** | Scikit-learn (Metrics) |
-| **Visualization** | Matplotlib |
+| **Data Orchestration** | Python (Pandas, NumPy) |
+| **Machine Learning** | Scikit-learn |
+| **Visualization (Dev)** | Matplotlib, Seaborn |
+| **Business BI** | Microsoft Power BI |
 
 ---
 
 ## 📁 6. Project Structure
-- `notebook/sales_forcasting.ipynb`: Full analysis, decomposition, and modeling pipeline.
-- `images/`: High-resolution visualizations (`sales_trend.png`, `forecast_vs_actual.png`, etc.).
-- `requirements.txt`: Python package list.
-- `superstore_data.csv`: Source dataset.
-- `.gitignore`: Version control exclusions.
+```text
+Customer Intelligence & Retention System/
+│
+├── data/                       # Raw and processed CSV data
+│   ├── online_retail_data.csv
+│   └── customer_intelligence.csv
+│
+├── notebooks/                  # Analytical Jupyter Notebooks
+│   └── customer_intelligence_analysis.ipynb
+│
+├── src/                        # Source implementation scripts
+│   └── extract_plots.py
+│
+├── images/                     # Visual assets & dashboard exports
+│   ├── dashboard.png
+│   ├── elbow_method.png
+│   ├── feature_importance.png
+│   └── customer_segments.png
+│
+├── requirements.txt            # Dependency configuration
+└── README.md                   # Technical documentation
+```
 
 ---
 
 ## 👤 7. Contact
 **Prasang Jain**  
-📧 [mejainprasang43@gmail.com](mailto:mejainprasang43@gmail.com)  
+📧 [mejainprasang43@gmail.com](mailto:mejainprasang43@gmail.com)
 
 ---
-*Created for the Sales Demand Forecasting Professional Project.*
+*Developed as part of the Customer Intelligence & Retention Professional Portfolio.*
