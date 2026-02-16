@@ -1,89 +1,89 @@
-# 🎯 Customer Intelligence & Retention System
+# 📊 Sales Demand Forecasting: Superstore Case Study
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Scikit-Learn](https://img.shields.io/badge/Model-Random%20Forest-orange.svg)](https://scikit-learn.org/)
-[![Power BI](https://img.shields.io/badge/Dashboard-Power%20BI-yellow.svg)](https://powerbi.microsoft.com/)
+[![Arima Model](https://img.shields.io/badge/Model-ARIMA%20(5%2C1%2C0)-orange.svg)](https://www.statsmodels.org/stable/generated/statsmodels.tsa.arima.model.ARIMA.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-## 📌 1. Overview & Business Objective
-This project implements a robust **Customer Intelligence & Retention System** designed to identify high-value customer segments and predict churn risk. By combining **RFM (Recency, Frequency, Monetary) Analysis** with **Machine Learning (K-Means & Random Forest)**, we provide actionable insights to maximize customer lifetime value.
+## 📌 1. Overview & Business Problem
+In the competitive retail landscape, accurate demand forecasting is the backbone of efficient operations. This project focuses on the **Superstore dataset**, where the goal is to predict daily sales for the next 30 days.
 
 > [!IMPORTANT]
-> **Goal**: Achieve a data-driven understanding of customer behavior to reduce the current **46.40% Churn Rate** through targeted retention strategies.
+> **Objective**: Minimize inventory holding costs while eliminating stockouts by leveraging historical transaction data to predict future demand.
 
 ---
 
-## 📊 2. Strategic Dashboard (Power BI)
-Our executive dashboard provides a real-time pulse of the business, translating complex ML outputs into strategic KPIs.
-
-![Customer Intelligence Dashboard](images/dashboard.png)
-
-### 🗝️ Key Performance Indicators (KPIs)
-- **Churn Rate (46.40%)**: A critical metric signaling the need for immediate re-engagement campaigns.
-- **Total Revenue (₹ 737.33K)**: Aggregated across 1,000 unique customers.
-- **Avg Revenue per Customer (737.33)**: Benchmarking the baseline value of our user base.
-
-### 📈 Visual Insights
-- **Revenue Contribution**: Identifies which segments are the primary "Top Line" drivers.
-- **Customer behavior (Recency vs Monetary)**: A quadrant-style view showing how 'At Risk' customers differ from 'Champions' in their spending patterns.
-- **Churn Distribution**: Highlights that the 'Lost' segment contains 100% of churned users, while 'Champions' maintain the highest retention.
+## 📂 2. Dataset Highlights
+The dataset comprises transaction-level data with rich metadata.
+- **Transactions**: 2,501 records.
+- **Dimensions**: Category (Furniture, Office Supplies, Tech), Region (US-wide), and Ship Mode.
+- **Target Variable**: `Sales` (USD).
 
 ---
 
-## 🛠️ 3. Technical Blueprint & ML Pipeline
-### 🔄 RFM Analytical Engine
-We process raw transaction data into three core dimensions:
-1. **Recency**: Days since last purchase.
-2. **Frequency**: Number of transactions.
-3. **Monetary**: Total spend per customer.
+## 🛠️ 3. Technical Blueprint
+### 🔄 Data Orchestration & Initial Trends
+The initial exploration reveals the raw variance and daily fluctuations in sales.
+![Sales Trend](images/sales_trend.png)
 
-### 🤖 Clustering & Prediction
-- **K-Means Clustering**: segmenting customers into 4 distinct groups (Champions, At Risk, Regular, Lost).
-- **Elbow Method**: Used to determine the optimal 'k' for cluster stability.
-![Elbow Method](images/elbow_method.png)
+- **Resampling**: Aggregated raw transactions into a **Daily Frequency ('D')**.
+- **Imputation**: Missing business days were filled with **zero value sales** to maintain temporal integrity.
+- **Stationarity**: Applied differencing (`d=1`) to stabilize the mean shifted trend.
 
-- **Random Forest Classifier**: Predicting future churn with high accuracy.
-- **Feature Importance**: Analyzes which behavior (e.g., Recency) most strongly indicates a customer might leave.
-![Feature Importance](images/feature_importance.png)
+### 📈 Seasonal Decomposition (Additive)
+Using a 7-day period, we decoupled the series into its core components:
+![Seasonal Decomposition](images/feature_importance.png)
+
+### 🤖 Predictive Modeling: ARIMA (5, 1, 0)
+The model captures the **Autoregressive (AR)** relationships from the previous 5 days of sales activity.
+- **p=5**: Captures weekly lag influences.
+- **d=1**: Ensures the time series is stationary.
+- **q=0**: Simplified model focusing on historical lags.
 
 ---
 
-## 📊 4. Results & Segment Breakdown
-| Segment | Profile | Strategy |
-| :--- | :--- | :--- |
-| **Champions** | High Spend, High Frequency, Recent | Reward & Upsell |
-| **At Risk** | Valuable but haven't purchased recently | Immediate Retention Offers |
-| **Regular** | Moderate activity and spend | Nurture & Migration |
-| **Lost** | Long-term inactive | Low-cost Win-back or Sunset |
+## 📊 4. Results & Performance
+### Model Accuracy
+| Metric | Value |
+| :--- | :--- |
+| **MAE** (Mean Absolute Error) | **503.49** |
+| **RMSE** (Root Mean Squared Error) | **631.93** |
 
-![Customer Segments](images/customer_segments.png)
+### Diagnostic Residuals
+To ensure the model has captured all information, we analyze the residuals.
+![Residual Plot](images/residual_plot.png)
+
+### Forecast Visualization
+The model predicts a healthy **upward trend** for the next 30 days.
+![Actual vs Forecast](images/forecast_vs_actual.png)
+
+> [!TIP]
+> **Key Insight**: The positive slope in forecasted sales suggests a 15% growth period compared to the previous quarter, signaling a need for increased staffing or inventory buffers.
 
 ---
 
 ## 🏗️ 5. Tech Stack
 | Component | Technology |
 | :--- | :--- |
-| **Data Orchestration** | Python (Pandas, NumPy) |
-| **Machine Learning** | Scikit-learn |
-| **Visualization (Dev)** | Matplotlib, Seaborn |
-| **Business BI** | Microsoft Power BI |
+| **Platform** | Python 🐍 |
+| **Data Handling** | Pandas, NumPy |
+| **Modeling** | Statsmodels (ARIMA) |
+| **Evaluation** | Scikit-learn (Metrics) |
+| **Visualization** | Matplotlib |
 
 ---
 
 ## 📁 6. Project Structure
-- `notebook/customer_intelligence_analysis.ipynb`: The core data science pipeline.
-- `images/`: High-resolution assets for documentation.
-- `online_retail_data.csv`: Source dataset.
-- `customer_intelligence.csv`: Exported RFM metrics and segment labels.
-- `Power BI Dashboard.pbix`: Interactive executive reporting.
-- `extract_plots.py`: Automated visual update script.
-- `requirements.txt`: Package dependency list.
-- `.gitignore`: Repository optimization.
+- `notebook/sales_forcasting.ipynb`: Full analysis, decomposition, and modeling pipeline.
+- `images/`: High-resolution visualizations (`sales_trend.png`, `forecast_vs_actual.png`, etc.).
+- `requirements.txt`: Python package list.
+- `superstore_data.csv`: Source dataset.
+- `.gitignore`: Version control exclusions.
 
 ---
 
 ## 👤 7. Contact
 **Prasang Jain**  
-📧 [mejainprasang43@gmail.com](mailto:mejainprasang43@gmail.com)
+📧 [mejainprasang43@gmail.com](mailto:mejainprasang43@gmail.com)  
 
 ---
-*Developed as part of the Customer Intelligence & Retention Professional Portfolio.*
+*Created for the Sales Demand Forecasting Professional Project.*
